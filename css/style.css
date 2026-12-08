@@ -3972,3 +3972,76 @@ path.leaflet-interactive { outline: none !important; }
 .site-figure figcaption{color:#e7dcc8;font-size:13px;line-height:1.55;margin-top:10px}
 .site-figure-credit{color:#a89c86;font-size:11px;line-height:1.5;margin-top:8px}
 .site-figure-credit a{color:#e5c477}
+
+/* ── Mobile redesign: floating Key + peek/full detail sheet ── */
+#dock-key.dock-key-float, #sheet-handle { display: none; }
+
+@media (max-width: 640px) {
+  #dock { gap: 6px; }
+  .dock-tab { flex-direction: column; gap: 3px; padding: 0 4px; }
+
+  #dock-key.dock-key-float {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: fixed;
+    right: 12px;
+    top: calc(50% - 92px);
+    z-index: 952;
+    width: 44px;
+    height: 46px;
+    padding: 0;
+    border-radius: 12px;
+    background: rgba(8,4,0,0.92);
+    color: var(--gold);
+  }
+  #dock-key .dock-tab-label { font-size: var(--fs-8); }
+  body:has(#info-panel.open) #dock-key,
+  body:has(#finder-panel.open) #dock-key,
+  body.dock-search-open #dock-key { display: none; }
+
+  #info-panel::before { display: none; }
+  #sheet-handle {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    width: 100%;
+    height: 24px;
+    flex: 0 0 24px;
+    border: 0;
+    background: var(--ink-panel);
+    cursor: grab;
+    touch-action: none;
+  }
+  #sheet-handle::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 5px;
+    margin: 0 auto;
+    border-radius: 3px;
+    background: rgba(212,168,83,0.45);
+  }
+  #info-panel.sheet-peek { max-height: 238px; overflow: hidden; }
+  #info-panel.sheet-peek #panel-hero,
+  #info-panel.sheet-peek.segment-panel #panel-hero,
+  #info-panel.sheet-peek.alexander-panel #panel-hero {
+    height: 0;
+    min-height: 0;
+    overflow: visible;
+    position: relative;
+    z-index: 4;
+  }
+  #info-panel.sheet-peek #hero-inner,
+  #info-panel.sheet-peek #hero-credit { display: none; }
+  /* Peek still says it's a quest, and offers it; the explanation waits for full. */
+  #info-panel.sheet-peek #panel-quest-banner { padding: 0 66px 8px 20px; }
+  #info-panel.sheet-peek .quest-banner-icon,
+  #info-panel.sheet-peek .quest-banner-text { display: none; }
+  #info-panel.sheet-peek #panel-close { top: 0; }
+  #info-panel.sheet-peek #panel-body { padding-top: 4px; }
+  #info-panel.sheet-peek #panel-badge,
+  #info-panel.sheet-peek #panel-name,
+  #info-panel.sheet-peek #journey-rail { margin-right: 52px; }
+}
